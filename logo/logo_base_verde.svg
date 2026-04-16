@@ -1,0 +1,70 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="blurShadow" x="120" y="380" width="272" height="80">
+      <feGaussianBlur stdDeviation="20"/>
+    </filter>
+
+    <!-- LIGHT GREEN BODY -->
+    <radialGradient id="bodyMain" cx="0" cy="0" r="1"
+      gradientTransform="translate(256 180) rotate(60) scale(320 300)">
+      <stop offset="0%" stop-color="#F1FFF3"/>
+      <stop offset="60%" stop-color="#E4F7E7"/>
+      <stop offset="100%" stop-color="#D0EED5"/>
+    </radialGradient>
+
+    <radialGradient id="eyeGrad" cx="0" cy="0" r="1"
+      gradientTransform="translate(256 210) rotate(90) scale(30 26)">
+      <stop offset="0%" stop-color="#2D3345"/>
+      <stop offset="70%" stop-color="#11151E"/>
+      <stop offset="100%" stop-color="#05070B"/>
+    </radialGradient>
+
+    <clipPath id="pinClip">
+      <circle cx="350" cy="240" r="18"/>
+    </clipPath>
+  </defs>
+
+  <!-- shadow -->
+  <ellipse cx="256" cy="418" rx="100" ry="22" fill="black" fill-opacity="0.2" filter="url(#blurShadow)"/>
+
+  <!-- left arm -->
+  <path d="M150 180C130 150 110 145 108 165C106 190 130 235 150 250C165 260 170 240 165 215C160 195 155 185 150 180Z"
+        fill="url(#bodyMain)" stroke="#4CAF50" stroke-width="3"/>
+
+  <!-- right arm -->
+  <path d="M362 180C382 150 402 145 404 165C406 190 382 235 362 250C347 260 342 240 347 215C352 195 357 185 362 180Z"
+        fill="url(#bodyMain)" stroke="#4CAF50" stroke-width="3"/>
+
+  <!-- pin -->
+  <circle cx="350" cy="240" r="18" fill="white" stroke="#4CAF50" stroke-width="2"/>
+
+  <image href="logo.png"
+         x="332" y="222"
+         width="36" height="36"
+         clip-path="url(#pinClip)"/>
+
+  <!-- body -->
+  <path d="M256 80
+           C180 80, 135 140, 130 225
+           C128 280, 110 320, 90 355
+           C80 375, 85 395, 100 400
+           C120 408, 140 395, 150 380
+           C160 410, 190 425, 215 420
+           C235 415, 245 400, 256 390
+           C267 400, 277 415, 297 420
+           C322 425, 352 410, 362 380
+           C372 395, 392 408, 412 400
+           C427 395, 432 375, 422 355
+           C402 320, 384 280, 382 225
+           C377 140, 332 80, 256 80Z"
+        fill="url(#bodyMain)" stroke="#4CAF50" stroke-width="4"/>
+
+  <!-- eyes -->
+  <ellipse cx="206" cy="210" rx="26" ry="30" fill="url(#eyeGrad)"/>
+  <ellipse cx="306" cy="210" rx="26" ry="30" fill="url(#eyeGrad)"/>
+
+  <!-- highlights -->
+  <circle cx="216" cy="195" r="9" fill="white"/>
+  <circle cx="316" cy="195" r="9" fill="white"/>
+
+</svg>

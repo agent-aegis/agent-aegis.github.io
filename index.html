@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AEGIS — Autonomous Guardian for Leveraged DeFi</title>
+  <link rel="icon" type="image/x-icon" href="ico/favicon.ico" />
+  <link rel="icon" type="image/svg+xml" href="logo/logo_base_verde.svg" />
+  <style>
+    :root {
+      --bg: #08090d;
+      --surface: #0f1117;
+      --surface2: #161923;
+      --border: #1e2333;
+      --accent: #4caf50;
+      --accent2: #7c3aed;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --green: #10b981;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --card-glow: 0 0 40px rgba(0, 229, 255, 0.05);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 4rem;
+      background: rgba(8, 9, 13, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: var(--bg) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      color: #08090d !important;
+    }
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8rem 2rem 4rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-glow {
+      position: absolute;
+      top: 20%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; max-width: 860px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.2);
+      border-radius: 100px;
+      padding: 0.4rem 1rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+    }
+
+    .badge-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 1.5rem;
+    }
+
+    h1 .highlight { color: var(--accent); }
+
+    .hero-sub {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 620px;
+      margin: 0 auto 1rem;
+    }
+
+    .hero-tagline {
+      font-size: 1rem;
+      color: var(--text);
+      font-style: italic;
+      margin-bottom: 3rem;
+      opacity: 0.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg);
+      border: none;
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      letter-spacing: 0.03em;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.85rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .btn-secondary:hover { border-color: var(--accent); transform: translateY(-1px); }
+
+    /* STATS STRIP */
+    .stats {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 2rem 4rem;
+      display: flex;
+      justify-content: center;
+      gap: 4rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { text-align: center; }
+    .stat-value {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+    }
+    .stat-label {
+      font-size: 0.75rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-top: 0.25rem;
+    }
+
+    /* SECTIONS */
+    section { padding: 6rem 2rem; }
+
+    .container { max-width: 1100px; margin: 0 auto; }
+
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    h2 {
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      margin-bottom: 1rem;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin-bottom: 3.5rem;
+    }
+
+    /* PROBLEMS */
+    .problems-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .problem-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .problem-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+    }
+
+    .problem-card.danger::before { background: var(--danger); }
+    .problem-card.warn::before { background: var(--warn); }
+
+    .problem-icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+
+    .problem-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+      color: var(--text);
+    }
+
+    .problem-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    /* FEATURES */
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: var(--card-glow);
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .feature-card:hover {
+      border-color: rgba(0,229,255,0.3);
+      transform: translateY(-2px);
+    }
+
+    .feature-tag {
+      display: inline-block;
+      background: rgba(0,229,255,0.08);
+      border: 1px solid rgba(0,229,255,0.15);
+      color: var(--accent);
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.25rem 0.6rem;
+      border-radius: 4px;
+      margin-bottom: 1rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .feature-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+      margin-bottom: 1.25rem;
+    }
+
+    .feature-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .feature-steps li {
+      display: flex;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .step-num {
+      min-width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: rgba(0,229,255,0.1);
+      border: 1px solid rgba(0,229,255,0.2);
+      color: var(--accent);
+      font-size: 0.7rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* TIERS */
+    .tiers { background: var(--surface); }
+
+    .tiers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tier-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .tier-card:hover { transform: translateY(-3px); }
+
+    .tier-card.lr { border-top: 3px solid var(--green); }
+    .tier-card.mr { border-top: 3px solid var(--warn); }
+    .tier-card.hr { border-top: 3px solid var(--danger); }
+
+    .tier-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+    .tier-card.lr .tier-label { color: var(--green); }
+    .tier-card.mr .tier-label { color: var(--warn); }
+    .tier-card.hr .tier-label { color: var(--danger); }
+
+    .tier-name {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 1.25rem;
+    }
+
+    .tier-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      text-align: left;
+    }
+
+    .tier-features li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+    }
+
+    .tier-features li::before {
+      content: '→';
+      color: var(--accent);
+      font-size: 0.75rem;
+      margin-top: 2px;
+    }
+
+    /* OTHER FEATURES */
+    .other-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    .other-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.6;
+      transition: border-color 0.2s;
+    }
+
+    .other-card:hover { border-color: rgba(0,229,255,0.2); }
+
+    .other-card strong {
+      display: block;
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+    }
+
+    /* TOKENOMICS */
+    .tokenomics { background: var(--surface); }
+
+    .token-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .token-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .token-card h3 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 0.75rem;
+    }
+
+    .token-card p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.7;
+    }
+
+    .token-card p strong { color: var(--text); }
+
+    .flywheel-card {
+      grid-column: span 2;
+      background: linear-gradient(135deg, rgba(0,229,255,0.05), rgba(124,58,237,0.05));
+      border: 1px solid rgba(0,229,255,0.15);
+    }
+
+    .flywheel-diagram {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .flywheel-step {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .flywheel-arrow {
+      color: var(--accent);
+      font-size: 1rem;
+      opacity: 0.6;
+    }
+
+    .launch-incentive {
+      grid-column: span 2;
+      background: rgba(16,185,129,0.05);
+      border: 1px solid rgba(16,185,129,0.25);
+      border-radius: 12px;
+      padding: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .incentive-icon { font-size: 2.5rem; }
+
+    .launch-incentive h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--green);
+      margin-bottom: 0.4rem;
+    }
+
+    .launch-incentive p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    /* ROADMAP */
+    .roadmap-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      position: relative;
+      max-width: 700px;
+    }
+
+    .roadmap-list::before {
+      content: '';
+      position: absolute;
+      left: 18px;
+      top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .roadmap-item {
+      display: flex;
+      gap: 1.5rem;
+      padding-bottom: 2.5rem;
+      position: relative;
+    }
+
+    .roadmap-dot {
+      min-width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      background: var(--surface);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+      flex-shrink: 0;
+    }
+
+    .roadmap-dot.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(0,229,255,0.08);
+    }
+
+    .roadmap-content { padding-top: 0.5rem; }
+
+    .roadmap-content h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .roadmap-content p {
+      font-size: 0.875rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 3rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-logo {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+
+    .footer-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .footer-links a {
+      font-size: 0.8rem;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--text); }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .stats { padding: 2rem 1.5rem; gap: 2rem; }
+      .problems-grid,
+      .features-grid,
+      .tiers-grid,
+      .other-grid,
+      .token-grid { grid-template-columns: 1fr; }
+      .flywheel-card,
+      .launch-incentive { grid-column: span 1; }
+      footer { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">AEGIS</div>
+    <ul class="nav-links">
+      <li><a href="#problems">Problem</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#tokenomics">Tokenomics</a></li>
+      <li><a href="#roadmap">Roadmap</a></li>
+      <li><a href="#join" class="nav-cta">Join Launch</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="badge-dot"></span>
+        Built on HeyAnon MCP
+      </div>
+      <h1>
+        Your Leveraged Position<br />
+        Has a <span class="highlight">Silent Enemy</span>
+      </h1>
+      <div style="display:inline-flex; align-items:center; gap:0.75rem; background:rgba(76,175,80,0.08); border:1px solid rgba(76,175,80,0.3); border-radius:8px; padding:0.75rem 1.25rem; margin-bottom:1.75rem; flex-wrap:wrap; justify-content:center;">
+        <span style="font-size:1.3rem;">🎯</span>
+        <span style="font-size:0.9rem; color:#4caf50; font-weight:600;">Launch Participant Incentive:</span>
+        <span style="font-size:0.9rem; color:#e2e8f0;">Wallets that participate at launch receive a <strong style="color:#4caf50;">lifetime 50% fee discount</strong>, permanently registered on-chain at first interaction.</span>
+      </div>
+      <p class="hero-sub">
+        AEGIS is an autonomous AI agent that monitors your DeFi and CEX positions 24/7, rebalances capital automatically, and acts before liquidation thresholds are breached — not after.
+      </p>
+      <p class="hero-tagline">AEGIS is not a dashboard. Dashboards require a human to be watching. AEGIS is the watcher.</p>
+      <div class="hero-actions">
+        <a href="#join" class="btn-primary">Join the Launch</a>
+        <a href="#features" class="btn-secondary">How it Works</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-value">24/7</div>
+      <div class="stat-label">Autonomous Monitoring</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">3</div>
+      <div class="stat-label">Risk Tiers</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">5</div>
+      <div class="stat-label">CEX Integrations</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">10%</div>
+      <div class="stat-label">Performance Fee Only (lower based on $AEGIS held)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-value">100%</div>
+      <div class="stat-label">Fees → Buyback & Burn</div>
+    </div>
+  </div>
+
+  <!-- PROBLEMS -->
+  <section id="problems">
+    <div class="container">
+      <div class="section-label">Why AEGIS Exists</div>
+      <h2>Two Problems That Cost<br />Users Real Money</h2>
+      <p class="section-desc">Every leveraged DeFi position faces the same structural risks. AEGIS was built to eliminate both.</p>
+      <div class="problems-grid">
+        <div class="problem-card danger">
+          <div class="problem-icon">🔴</div>
+          <h3>The Silent Liquidation Problem</h3>
+          <p>A leveraged position can deteriorate over hours through rate shifts, collateral repricing, or compounding borrow costs while you are asleep, working, or simply offline. By the time a manual check happens, the liquidation threshold may already be crossed. AEGIS makes this failure mode structurally impossible by running a continuous monitoring loop and acting before thresholds are breached, not after.</p>
+        </div>
+        <div class="problem-card warn">
+          <div class="problem-icon">🟡</div>
+          <h3>The Yield Fragmentation Problem</h3>
+          <p>APY spreads across DeFi protocols and CEXs can exceed 150–200 bps at any given moment. Manually tracking rates across stablecoin pools, RWA vaults, and CEX savings products and moving capital to the optimal venue is operationally impossible. AEGIS does this automatically, routing capital across strategies only when the yield delta justifies the cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">Core Features</div>
+      <h2>Two Engines.<br />One Guardian.</h2>
+      <p class="section-desc">AEGIS combines autonomous protection with active yield optimization — across both DeFi and CEX venues simultaneously.</p>
+      <div class="features-grid">
+
+        <div class="feature-card">
+          <div class="feature-tag">Feature A</div>
+          <h3>Autonomous Position Monitoring & Emergency Protection</h3>
+          <p>AEGIS connects to your wallet via HeyAnon's MCP interface and runs a continuous monitoring loop across DeFi protocols and CEXs.</p>
+          <ul class="feature-steps">
+            <li><span class="step-num">1</span>Complete a short onboarding questionnaire — assigned to Low Risk, Medium Risk, or High Risk tier. All parameters are manually configurable.</li>
+            <li><span class="step-num">2</span>AEGIS fetches live position data and evaluates health factors against your tier thresholds at every cycle.</li>
+            <li><span class="step-num">3</span>Warning threshold breached: Telegram alert fires instantly with protocol, current HF, and recommended action.</li>
+            <li><span class="step-num">4</span>Critical threshold breached: automatic rebalance triggered. Emergency threshold: fast-path exit executed.</li>
+          </ul>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-tag">Feature B</div>
+          <h3>Cross-Protocol Yield Optimization & Rebalancing (DeFi + CEX)</h3>
+          <p>Beyond protection, AEGIS actively improves the yield earned on your capital across both on-chain and CEX venues.</p>
+          <ul class="feature-steps">
+            <li><span class="step-num">1</span>At every cycle, AEGIS queries APYs across eligible DeFi strategies and CEX savings products — Binance, Bybit, OKX, Kraken, MEXC.</li>
+            <li><span class="step-num">2</span>Checks whether the yield improvement recovers the estimated cost within a 30-day window before acting.</li>
+            <li><span class="step-num">3</span>For on-chain moves: executes through HeyAnon MCP. For CEX moves: automatically coordinates capital transfer from your non-custodial wallet to the target CEX — and back when conditions change or a position needs covering.</li>
+            <li><span class="step-num">4</span>Telegram confirmation: before/after APY, movement direction, transaction or transfer reference.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TIERS -->
+  <section id="tiers">
+    <div class="container">
+      <div class="section-label">Risk Tiers</div>
+      <h2>Your Risk Profile.<br />Your Rules.</h2>
+      <p class="section-desc">Three tiers to match your strategy. All monitoring parameters are manually configurable on top of your assigned tier.</p>
+      <div class="tiers-grid">
+        <div class="tier-card lr">
+          <div class="tier-label">Tier 1</div>
+          <div class="tier-name">Low Risk</div>
+          <ul class="tier-features">
+            <li>Conservative health factor thresholds</li>
+            <li>Early warning alerts before critical levels</li>
+            <li>Stablecoin-focused yield strategies</li>
+            <li>Automatic protective rebalancing</li>
+          </ul>
+        </div>
+        <div class="tier-card mr">
+          <div class="tier-label">Tier 2</div>
+          <div class="tier-name">Medium Risk</div>
+          <ul class="tier-features">
+            <li>Balanced protection and yield optimization</li>
+            <li>DeFi + CEX allocation routing</li>
+            <li>RWA vault exposure enabled</li>
+            <li>Active rebalancing on yield delta</li>
+          </ul>
+        </div>
+        <div class="tier-card hr">
+          <div class="tier-label">Tier 3</div>
+          <div class="tier-name">High Risk</div>
+          <ul class="tier-features">
+            <li>Aggressive yield-first allocation</li>
+            <li>Full DeFi + CEX strategy set</li>
+            <li>Delta-neutral and advanced strategies</li>
+            <li>Tight monitoring, fast execution</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OTHER FEATURES -->
+  <section style="background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 4rem 2rem;">
+    <div class="container">
+      <div class="section-label">Additional Capabilities</div>
+      <h2>Everything Else AEGIS Does</h2>
+      <br />
+      <div class="other-grid">
+        <div class="other-card">
+          <strong>Nightly P&L Digest</strong>
+          Daily Telegram summary: yield earned, fees paid, and liquidations avoided across all active positions.
+        </div>
+        <div class="other-card">
+          <strong>CEX Integration</strong>
+          Monitors and executes across Binance, Bybit, OKX, Kraken, and MEXC — automatically moving capital between your non-custodial wallet and CEX accounts.
+        </div>
+        <div class="other-card">
+          <strong>Trajectory Tracking</strong>
+          Detects deteriorating health factor trends across consecutive checks and alerts before any single threshold is breached.
+        </div>
+        <div class="other-card">
+          <strong>Performance Dashboard</strong>
+          TVL monitored, alerts fired, positions rebalanced, and net outperformance vs. static deposit — per wallet.
+        </div>
+        <div class="other-card">
+          <strong>Configurable Parameters</strong>
+          Override any default threshold manually: health factor alert levels, rebalance triggers, and per-protocol exposure limits.
+        </div>
+        <div class="other-card">
+          <strong>Non-Custodial Always</strong>
+          AEGIS never holds your funds at any step. Full custody remains with the user throughout every action.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOKENOMICS -->
+  <section id="tokenomics">
+    <div class="container">
+      <div class="section-label">Token Design</div>
+      <h2>$AEGIS — The Operational Key</h2>
+      <p class="section-desc">Not a governance token. Not a reward token. The agent does not run without it.</p>
+      <div class="token-grid">
+
+        <div class="token-card">
+          <h3>Hard Access Gate</h3>
+          <p>The agent does not run without $AEGIS. There is no free tier. Holding the token is the minimum requirement to activate monitoring, rebalancing, and alerts. <strong>Tier thresholds calibrated at launch.</strong></p>
+        </div>
+
+        <div class="token-card">
+          <h3>Performance Fee + Discount</h3>
+          <p>Base fee of <strong>10% of realised profit</strong>, collected at withdrawal. Holding more $AEGIS unlocks progressively lower fee rates. Enforced on-chain against your balance at withdrawal time.</p>
+        </div>
+
+        <div class="token-card">
+          <h3>Revenue Stream</h3>
+          <p>10% of realised profit at withdrawal. No subscription. No AUM fee. The protocol earns only when <strong>you earn</strong> — full incentive alignment.</p>
+        </div>
+
+        <div class="token-card">
+          <h3>Early Access</h3>
+          <p>Top $AEGIS holders get new strategy modules and protocol integrations <strong>before general availability</strong> — first access to better yield sources as the agent evolves.</p>
+        </div>
+
+        <div class="token-card flywheel-card">
+          <h3>The $ANON & $AEGIS Flywheel (Buyback & Burn)</h3>
+          <p>100% of performance fees are split equally between two burn mechanisms: <strong>50% buys and burns $ANON</strong>, and <strong>50% buys and burns $AEGIS</strong>. Every profitable position creates simultaneous buy pressure and supply reduction on both tokens. No treasury accumulation. No team allocation from fees.</p>
+          <div class="flywheel-diagram">
+            <div class="flywheel-step">Performance Fee Collected</div>
+            <div class="flywheel-arrow">→</div>
+            <div class="flywheel-step">50% Market Buy $ANON</div>
+            <div class="flywheel-arrow">→</div>
+            <div class="flywheel-step">Burn $ANON</div>
+            <div class="flywheel-arrow" style="color: var(--accent2)">↕</div>
+            <div class="flywheel-step">50% Market Buy $AEGIS</div>
+            <div class="flywheel-arrow">→</div>
+            <div class="flywheel-step">Burn $AEGIS</div>
+          </div>
+        </div>
+
+        <div class="launch-incentive" id="join">
+          <div class="incentive-icon">🎯</div>
+          <div>
+            <h3>Launch Participant Incentive</h3>
+            <p>Wallets that participate at launch receive a <strong style="color: var(--green)">lifetime 50% fee discount</strong>, permanently registered on-chain at the time of first interaction — regardless of future holding size.</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ROADMAP -->
+  <section id="roadmap" style="background: var(--surface); border-top: 1px solid var(--border);">
+    <div class="container">
+      <div class="section-label">Roadmap</div>
+      <h2>From Testing to Scale</h2>
+      <br />
+      <div class="roadmap-list">
+        <div class="roadmap-item">
+          <div class="roadmap-dot active">0</div>
+          <div class="roadmap-content">
+            <h3>Phase 0 — Testing & Validation</h3>
+            <p>Validate monitoring loop accuracy and emergency exit latency. Stress-test the fallback data stack across DeFi protocols and CEXs. Test HeyAnon MCP integration and collect feedback on Telegram UX.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot">1</div>
+          <div class="roadmap-content">
+            <h3>Phase 1 — MVP Launch</h3>
+            <p>Go live with all core strategies. Activate all $AEGIS token mechanics on-chain — access gating, fee collection, holding-based discounts, and buyback & burn. Nightly P&L digest and public dashboard live.</p>
+          </div>
+        </div>
+        <div class="roadmap-item">
+          <div class="roadmap-dot">2</div>
+          <div class="roadmap-content">
+            <h3>Phase 2 — Monitoring Depth & Product Quality</h3>
+            <p>Sharpen alert precision, add health factor trajectory tracking, improve rebalance decision quality with gas forecasting, and introduce per-wallet performance reporting.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">AEGIS</div>
+    <p class="footer-note">Autonomous Exposure & Guardrail Intelligence System &nbsp;·&nbsp; Built on HeyAnon MCP &nbsp;·&nbsp; RFC #5 Submission</p>
+    <div class="footer-links">
+      <a href="#">Telegram</a>
+      <a href="#">X / Twitter</a>
+      <a href="#">HeyAnon</a>
+    </div>
+  </footer>
+
+</body>
+</html>
